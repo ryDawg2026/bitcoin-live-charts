@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<title>Bitcoin Live Charts</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>₿</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">₿</span><span>Bitcoin Live Charts</span></div>
+  <div class="status">
+    <span id="liveDot" class="dot off"></span><span id="liveText">Connecting…</span>
+    <span class="sep">·</span><span id="sourceText">—</span>
+    <span class="sep">·</span><span>Updated <span id="lastUpdated">—</span></span>
+  </div>
+</header>
+
+<main>
+  <section class="ticker card" id="tickerCard">
+    <div class="tick-label">BITCOIN · BTC/USD</div>
+    <div class="tick-row">
+      <div id="price" class="price">—</div>
+      <div id="chg" class="chg">—</div>
+    </div>
+    <div class="stats">
+      <div><span class="k">24h High</span><span class="v" id="hi">—</span></div>
+      <div><span class="k">24h Low</span><span class="v" id="lo">—</span></div>
+      <div><span class="k">24h Open</span><span class="v" id="op">—</span></div>
+      <div><span class="k">24h Volume</span><span class="v" id="vol">—</span></div>
+      <div><span class="k">Best Bid</span><span class="v up" id="bid">—</span></div>
+      <div><span class="k">Best Ask</span><span class="v down" id="ask">—</span></div>
+    </div>
+  </section>
+
+  <nav class="jump">
+    <a href="#candles">Candles</a><a href="#tick">Tick Line</a><a href="#volume">Volume</a><a href="#indicators">RSI / MACD</a><a href="#depth">Depth</a><a href="#trades">Trades</a><a href="#market">Market</a><a href="#pro">Pro Tools</a>
+  </nav>
+
+  <section id="candles" class="grid candles">
+    <div class="card"><div class="hd"><h2>Candles · 1 minute</h2><span class="pill" id="c1mPx">—</span></div><div class="chart" id="c1m"></div></div>
+    <div class="card"><div class="hd"><h2>Candles · 5 minutes</h2><span class="pill" id="c5mPx">—</span></div><div class="chart" id="c5m"></div></div>
+    <div class="card"><div class="hd"><h2>Candles · 15 minutes</h2><span class="pill" id="c15mPx">—</span></div><div class="chart" id="c15m"></div></div>
+    <div class="card"><div class="hd"><h2>Candles · 1 hour</h2><span class="pill" id="c1hPx">—</span></div><div class="chart" id="c1h"></div></div>
+    <div class="card"><div class="hd"><h2>Candles · 4 hours</h2><span class="pill" id="c4hPx">—</span></div><div class="chart" id="c4h"></div></div>
+    <div class="card"><div class="hd"><h2>Candles · 1 day</h2><span class="pill" id="c1dPx">—</span></div><div class="chart" id="c1d"></div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card" id="tick"><div class="hd"><h2>Live Tick-by-Tick Price</h2><span class="pill" id="tickCount">0 ticks</span></div><div class="chart tall" id="tickChart"></div><div class="note">Every trade as it happens.</div></div>
+    <div class="card" id="volume"><div class="hd"><h2>Volume · 1 minute</h2><span class="pill" id="volLast">—</span></div><div class="chart tall" id="volChart"></div><div class="note"><span class="up">■</span> buyers &nbsp; <span class="down">■</span> sellers (BTC)</div></div>
+  </section>
+
+  <section class="grid two" id="indicators">
+    <div class="card"><div class="hd"><h2>RSI (14) · 1 minute</h2><span class="pill" id="rsiVal">—</span></div><div class="chart" id="rsiChart"></div><div class="note">Above 70 = overbought · below 30 = oversold</div></div>
+    <div class="card"><div class="hd"><h2>MACD (12, 26, 9) · 1 minute</h2><span class="pill" id="macdVal">—</span></div><div class="chart" id="macdChart"></div><div class="note"><span style="color:#4aa3ff">■</span> MACD &nbsp; <span style="color:#f5a623">■</span> Signal &nbsp; bars = histogram</div></div>
+  </section>
+
+  <section class="grid two">
+    <div class="card" id="depth">
+      <div class="hd"><h2>Order Book Depth</h2><span class="pill" id="spread">spread —</span></div>
+      <div class="depth-wrap"><canvas id="depthCanvas"></canvas></div>
+      <div class="book">
+        <div><div class="bk-hd up">Bids (buyers)</div><div id="bidsList"></div></div>
+        <div><div class="bk-hd down">Asks (sellers)</div><div id="asksList"></div></div>
+      </div>
+    </div>
+    <div class="card" id="trades">
+      <div class="hd"><h2>Live Trades</h2><span class="pill" id="tradeRate">—</span></div>
+      <div class="trades-hd"><span>Time</span><span>Price (USD)</span><span>Size (BTC)</span></div>
+      <div id="tradesList" class="trades"></div>
+    </div>
+  </section>
+
+  <section class="grid two" id="market">
+    <div class="card"><div class="hd"><h2>Bitcoin Dominance</h2><span class="pill" id="domVal">—</span></div><div class="chart short" id="domChart"></div><div class="note" id="domNote">Bitcoin's share of the total crypto market. Source: CoinGecko.</div></div>
+    <div class="card">
+      <div class="hd"><h2>Fear &amp; Greed Index</h2><span class="pill" id="fngVal">—</span></div>
+      <div class="gauge-wrap"><canvas id="gauge"></canvas><div class="gauge-num"><div id="fngNum">—</div><div id="fngLabel" class="gauge-label">—</div></div></div>
+      <div class="chart short" id="fngChart"></div>
+      <div class="note" id="fngNote">0 = extreme fear, 100 = extreme greed. Source: alternative.me. Updated daily.</div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <h2 class="sec-title">Pro Tools</h2>
+    <p class="sec-sub">Pro charting and on-chain platforms. Embedded where the platform allows it; the others open in a new tab.</p>
+    <div class="card tv-card">
+      <div class="hd"><h2>TradingView Advanced Chart · BITSTAMP:BTCUSD</h2><a class="open" href="https://www.tradingview.com/chart/?symbol=BITSTAMP:BTCUSD" target="_blank" rel="noopener">Open ↗</a></div>
+      <div class="tv" id="tvWrap">
+        <div class="tradingview-widget-container" style="height:100%;width:100%">
+          <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pro-grid">
+      <a class="pro-card" href="https://www.coinglass.com/pro/futures/LiquidationHeatMap" target="_blank" rel="noopener"><div class="pro-ico">🔥</div><div class="pro-name">CoinGlass · Liquidation Heatmap</div><div class="pro-desc">Price levels where leveraged positions are likely to be liquidated.</div><div class="pro-open">Open in new tab ↗</div></a>
+      <a class="pro-card" href="https://www.coinglass.com/LiquidationData" target="_blank" rel="noopener"><div class="pro-ico">💥</div><div class="pro-name">CoinGlass · Liquidations</div><div class="pro-desc">Live totals of long and short positions being liquidated.</div><div class="pro-open">Open in new tab ↗</div></a>
+      <a class="pro-card" href="https://www.coinglass.com/BitcoinOpenInterest" target="_blank" rel="noopener"><div class="pro-ico">📊</div><div class="pro-name">CoinGlass · Bitcoin Open Interest</div><div class="pro-desc">Total open futures contracts on Bitcoin across exchanges.</div><div class="pro-open">Open in new tab ↗</div></a>
+      <a class="pro-card" href="https://intel.arkm.com" target="_blank" rel="noopener"><div class="pro-ico">🕵️</div><div class="pro-name">Arkham Intelligence</div><div class="pro-desc">Track wallets, entities and big on-chain money movements.</div><div class="pro-open">Open in new tab ↗</div></a>
+      <a class="pro-card" href="https://whale-alert.io" target="_blank" rel="noopener"><div class="pro-ico">🐋</div><div class="pro-name">Whale Alert</div><div class="pro-desc">Real-time alerts for large crypto transactions and whale moves.</div><div class="pro-open">Open in new tab ↗</div></a>
+      <a class="pro-card" href="https://cryptoquant.com/asset/btc/summary" target="_blank" rel="noopener"><div class="pro-ico">⛓️</div><div class="pro-name">CryptoQuant · BTC Summary</div><div class="pro-desc">On-chain and exchange-flow data for Bitcoin at a glance.</div><div class="pro-open">Open in new tab ↗</div></a>
+      <a class="pro-card" href="https://studio.glassnode.com" target="_blank" rel="noopener"><div class="pro-ico">🔬</div><div class="pro-name">Glassnode Studio</div><div class="pro-desc">Advanced on-chain charts and market metrics for Bitcoin.</div><div class="pro-open">Open in new tab ↗</div></a>
+    </div>
+  </section>
+
+  <footer>Live data from public exchange feeds (Coinbase BTC-USD, with Binance as backup). Charts by TradingView Lightweight Charts. For information only, not financial advice.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
