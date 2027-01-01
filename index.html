@@ -36,8 +36,49 @@
     </div>
   </section>
 
+  <button type="button" class="pred-btn" id="predBtn" aria-expanded="false" aria-controls="predictions">
+    <span class="pred-btn-ico">🔮</span>
+    <span class="pred-btn-txt"><b>Predictions</b><small>15 min · 1 hour · 4 hours · 24 hours</small></span>
+    <span class="pred-btn-arrow" id="predArrow">▼</span>
+  </button>
+
+  <section id="predictions" class="pred-panel" hidden>
+    <div class="pred-head">
+      <h2>🔮 Predictions</h2>
+      <span class="pill">Updated <span id="predUpdated">—</span></span>
+    </div>
+    <p class="pred-sub">Live model calls for where Bitcoin goes next, recalculated every 3 seconds from the charts on this page. The 15-minute call is lined up with Kalshi's 15-minute windows.</p>
+    <div class="card lb" id="leaderboard">
+      <div class="hd"><h2>🏆 Indicator Leaderboard</h2><span class="pill" id="lbCount">—</span></div>
+      <div class="lb-tabs"><button type="button" class="lb-tab active" data-tab="15m">15-Min</button><button type="button" class="lb-tab" data-tab="24h">24-Hour</button></div>
+      <div class="note" id="lbCurrent"></div>
+      <div class="lb-table-wrap"><table class="lb-table"><thead><tr><th>#</th><th>Indicator</th><th>Current call</th><th>Wins</th><th>Losses</th><th>Hit rate</th></tr></thead><tbody id="lbBody"></tbody></table></div>
+      <div class="note" id="lbNote"></div>
+      <details class="acc-hist"><summary>Recent Kalshi results</summary><div id="lbRecent" class="acc-hist-list"></div></details>
+    </div>
+    <div class="pred-grid" id="predGrid"></div>
+    <div class="card acc">
+      <div class="hd"><h2>Accuracy Tracker</h2><span class="pill" id="accTotal">—</span></div>
+      <div class="acc-grid" id="accGrid"></div>
+      <div class="note" id="serverStatus">Loading server record…</div>
+      <div class="note">Each call is locked when its window starts, saved by the server logger, and graded when the window closes. The 15-minute and 24-hour calls are graded against Kalshi's settlements; the 1-hour and 4-hour calls are graded on the Coinbase price at window close. Every visitor sees the same tally.</div>
+      <details class="acc-hist"><summary>Recent graded calls</summary><div id="accHist" class="acc-hist-list"></div></details>
+    </div>
+    <details class="acc-hist"><summary>How the model works</summary>
+      <div class="note model-note">Every signal is scored from −1 (bearish) to +1 (bullish) and combined with weights that depend on the horizon:<br>
+      • <b>Trend</b>: EMA 9 vs EMA 21, price vs the current candle's open, and the last 3 candles, on each timeframe.<br>
+      • <b>Momentum</b>: RSI (14) and MACD (12, 26, 9) on each timeframe. On 1-minute and 5-minute, RSI above 72 or below 28 leans toward a snap-back.<br>
+      • <b>Order book</b>: bid vs ask volume within 0.25% of the price.<br>
+      • <b>Trade flow</b>: buyer vs seller volume in the last 200 trades.<br>
+      • <b>Volume spikes</b>: a burst of volume counts in the direction price is moving.<br>
+      • <b>Sentiment</b>: Fear &amp; Greed (extremes lean contrarian) and whether Bitcoin dominance is rising or falling.<br>
+      Short horizons lean on the order book, trade flow and 1m/5m charts. Long horizons lean on 1h/4h/1d trend and sentiment. Confidence runs from 50% to 90%.</div>
+    </details>
+    <p class="disclaimer">Model estimates, not financial advice. Paper-trade only.</p>
+  </section>
+
   <nav class="jump">
-    <a href="#candles">Candles</a><a href="#tick">Tick Line</a><a href="#volume">Volume</a><a href="#indicators">RSI / MACD</a><a href="#depth">Depth</a><a href="#trades">Trades</a><a href="#market">Market</a><a href="#pro">Pro Tools</a>
+    <a href="#predictions" id="predJump">Predictions</a><a href="#candles">Candles</a><a href="#tick">Tick Line</a><a href="#volume">Volume</a><a href="#indicators">RSI / MACD</a><a href="#depth">Depth</a><a href="#trades">Trades</a><a href="#market">Market</a><a href="#pro">Pro Tools</a>
   </nav>
 
   <section id="candles" class="grid candles">
@@ -109,6 +150,8 @@
 
   <footer>Live data from public exchange feeds (Coinbase BTC-USD, with Binance as backup). Charts by TradingView Lightweight Charts. For information only, not financial advice.</footer>
 </main>
+<script src="model.js"></script>
 <script src="app.js"></script>
+<script src="predict.js"></script>
 </body>
 </html>

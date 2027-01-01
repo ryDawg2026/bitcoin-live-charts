@@ -216,6 +216,7 @@
   /* ---------- trades feed + tick line ---------- */
   const tradesEl = $("tradesList");
   let tradeTimes = [];
+  const recentTrades = [];
   function onTrade(tMs, price, size, takerSide) {
     state.tradesSeen++;
     applyTradeToCandles(Math.floor(tMs / 1000), price, size);
@@ -233,6 +234,7 @@
     tradesEl.prepend(row);
     while (tradesEl.children.length > 40) tradesEl.removeChild(tradesEl.lastChild);
     tradeTimes.push(Date.now());
+    recentTrades.push({ t: tMs, p: price, s: size, side: takerSide }); if (recentTrades.length > 1000) recentTrades.shift();
   }
   setInterval(() => { const cut = Date.now() - 60000; tradeTimes = tradeTimes.filter((x) => x > cut); $("tradeRate").textContent = tradeTimes.length + " trades/min"; }, 1000);
 
@@ -431,5 +433,15 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && state.lastMsg && Date.now() - state.lastMsg > 30000 && ws) { try { ws.close(); } catch {} } });
 
   // expose a tiny debug hook for automated checks
+  // data access for the Predictions panel
+  window.__blcData = {
+    price: () => state.lastPrice,
+    candles: (k) => candles[k] ? { data: candles[k].data, vol: candles[k].vol } : null,
+    trades: () => recentTrades,
+    book: () => { uncross(); return sortedBook(); },
+    fng: () => { const v = $("fngNum").textContent; return v === "—" ? null : { value: +v, label: $("fngLabel").textContent }; },
+    dominance: () => domPts.slice(),
+    source: () => state.source,
+  };
   window.__blc = { state, candles, get tickLen() { return tickData.length; }, book: () => ({ bids: bids.size, asks: asks.size }), mode: () => mode };
 })();
