@@ -183,6 +183,7 @@
   }
 
   let lbTab = "15m";
+  const LB_CHARTS = { ema_1h: "ema-1h", ema_1d: "ema-daily", rsi_1h: "rsi-1h", rsi_1d: "rsi-daily" };
   function renderLeaderboard(tab) {
     lbTab = tab;
     document.querySelectorAll(".lb-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
@@ -197,7 +198,7 @@
     $("lbBody").innerHTML = rows.map((r, i) => {
       const isBest = best && r.n > 0 && r.hit === best.hit;
       const call = win && win.calls && win.calls[r.key];
-      return "<tr class='" + (isBest ? "best" : "") + (r.key.indexOf("model") === 0 ? " model" : "") + "'><td>" + (r.n ? i + 1 : "—") + "</td><td>" + esc(r.name) + (isBest ? " <span class='best-tag'>BEST</span>" : "") + "</td><td class='" + (call ? (call.dir === "UP" ? "up" : "down") : "") + "'>" + (call ? call.dir : "—") + "</td><td class='up'>" + r.wins + "</td><td class='down'>" + r.losses + "</td><td><b>" + (r.hit == null ? "—" : r.hit + "%") + "</b></td></tr>";
+      return "<tr class='" + (isBest ? "best" : "") + (r.key.indexOf("model") === 0 ? " model" : "") + "'><td>" + (r.n ? i + 1 : "—") + "</td><td>" + (LB_CHARTS[r.key] ? "<a class='lb-link' href='#" + LB_CHARTS[r.key] + "'>" + esc(r.name) + " ↓</a>" : esc(r.name)) + (isBest ? " <span class='best-tag'>BEST</span>" : "") + "</td><td class='" + (call ? (call.dir === "UP" ? "up" : "down") : "") + "'>" + (call ? call.dir : "—") + "</td><td class='up'>" + r.wins + "</td><td class='down'>" + r.losses + "</td><td><b>" + (r.hit == null ? "—" : r.hit + "%") + "</b></td></tr>";
     }).join("");
     $("lbCount").textContent = graded + (graded === 1 ? " window graded" : " windows graded");
     const rec = L.recent || [];
@@ -226,5 +227,5 @@
     const now = Date.now();
     for (const H of HORIZONS) { const el = $("pcd_" + H.key); if (el && lastPreds) { const w = hzWindow(H, now); el.textContent = "closes in " + countdown(w.end - now); } }
   }, 1000);
-  window.__blcPredict = { server: () => server, preds: () => lastPreds, charts };
+  window.__blcPredict = { open: () => setOpen(true), server: () => server, preds: () => lastPreds, charts };
 })();

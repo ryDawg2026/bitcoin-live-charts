@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#070b12">
 <title>Bitcoin Live Charts</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>₿</text></svg>">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=ind1">
 <script src="vendor/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -78,7 +78,7 @@
   </section>
 
   <nav class="jump">
-    <a href="#predictions" id="predJump">Predictions</a><a href="#candles">Candles</a><a href="#tick">Tick Line</a><a href="#volume">Volume</a><a href="#indicators">RSI / MACD</a><a href="#depth">Depth</a><a href="#trades">Trades</a><a href="#market">Market</a><a href="#pro">Pro Tools</a>
+    <a href="#predictions" id="predJump">Predictions</a><a href="#candles">Candles</a><a href="#tick">Tick Line</a><a href="#volume">Volume</a><a href="#ema-1h">EMA 1h</a><a href="#ema-daily">EMA daily</a><a href="#rsi-1h">RSI 1h</a><a href="#rsi-daily">RSI daily</a><a href="#indicators">RSI / MACD</a><a href="#depth">Depth</a><a href="#trades">Trades</a><a href="#market">Market</a><a href="#pro">Pro Tools</a>
   </nav>
 
   <section id="candles" class="grid candles">
@@ -93,6 +93,34 @@
   <section class="grid two">
     <div class="card" id="tick"><div class="hd"><h2>Live Tick-by-Tick Price</h2><span class="pill" id="tickCount">0 ticks</span></div><div class="chart tall" id="tickChart"></div><div class="note">Every trade as it happens.</div></div>
     <div class="card" id="volume"><div class="hd"><h2>Volume · 1 minute</h2><span class="pill" id="volLast">—</span></div><div class="chart tall" id="volChart"></div><div class="note"><span class="up">■</span> price closed up &nbsp; <span class="down">■</span> price closed down (BTC)</div></div>
+  </section>
+
+  <section class="card lead-ind" id="ema-1h">
+    <div class="hd"><h2>EMA trend · 1-hour</h2><span class="ind-call" id="label-ema-1h">—</span></div>
+    <div class="chart" id="chart-ema-1h"></div>
+    <div class="note lead-ind-detail" id="detail-ema-1h">Loading live data…</div>
+    <div class="note">1-hour candles. UP when EMA 9 is at or above EMA 21, DOWN when below. · <a href="#ema-1h">#ema-1h</a></div>
+  </section>
+
+  <section class="card lead-ind" id="ema-daily">
+    <div class="hd"><h2>EMA trend · daily</h2><span class="ind-call" id="label-ema-daily">—</span></div>
+    <div class="chart" id="chart-ema-daily"></div>
+    <div class="note lead-ind-detail" id="detail-ema-daily">Loading live data…</div>
+    <div class="note">Daily candles. UP when EMA 9 is at or above EMA 21, DOWN when below. · <a href="#ema-daily">#ema-daily</a></div>
+  </section>
+
+  <section class="card lead-ind" id="rsi-1h">
+    <div class="hd"><h2>RSI (14) · 1-hour</h2><span class="ind-call" id="label-rsi-1h">—</span></div>
+    <div class="chart" id="chart-rsi-1h"></div>
+    <div class="note lead-ind-detail" id="detail-rsi-1h">Loading live data…</div>
+    <div class="note">UP at 50 or above, DOWN below 50. 70 and above = overbought · 30 and below = oversold. · <a href="#rsi-1h">#rsi-1h</a></div>
+  </section>
+
+  <section class="card lead-ind" id="rsi-daily">
+    <div class="hd"><h2>RSI (14) · daily</h2><span class="ind-call" id="label-rsi-daily">—</span></div>
+    <div class="chart" id="chart-rsi-daily"></div>
+    <div class="note lead-ind-detail" id="detail-rsi-daily">Loading live data…</div>
+    <div class="note">UP at 50 or above, DOWN below 50. 70 and above = overbought · 30 and below = oversold. · <a href="#rsi-daily">#rsi-daily</a></div>
   </section>
 
   <section class="grid two" id="indicators">
@@ -150,8 +178,9 @@
 
   <footer>Live data from public exchange feeds (Coinbase BTC-USD, with Binance as backup). Charts by TradingView Lightweight Charts. For information only, not financial advice.</footer>
 </main>
-<script src="model.js"></script>
+<script src="model.js?v=ind1"></script>
 <script src="app.js"></script>
-<script src="predict.js"></script>
+<script src="predict.js?v=ind1"></script>
+<script src="indicator-charts.js?v=ind1"></script>
 </body>
 </html>

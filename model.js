@@ -32,6 +32,21 @@
     for (let i = n + 1; i < closes.length; i++) { const d = closes[i] - closes[i - 1]; g = (g * (n - 1) + (d > 0 ? d : 0)) / n; l = (l * (n - 1) + (d < 0 ? -d : 0)) / n; }
     return l === 0 ? 100 : 100 - 100 / (1 + g / l);
   }
+  // Same Wilder RSI(14) as rsi(), returning every point for charting.
+  function rsiSeries(closes, n = 14) {
+    const out = new Array(closes.length).fill(null);
+    if (closes.length <= n + 1) return out;
+    let g = 0, l = 0;
+    for (let i = 1; i <= n; i++) { const d = closes[i] - closes[i - 1]; if (d > 0) g += d; else l -= d; }
+    g /= n; l /= n;
+    out[n] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    for (let i = n + 1; i < closes.length; i++) {
+      const d = closes[i] - closes[i - 1];
+      g = (g * (n - 1) + (d > 0 ? d : 0)) / n; l = (l * (n - 1) + (d < 0 ? -d : 0)) / n;
+      out[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    }
+    return out;
+  }
   function macd(closes) {
     if (closes.length < 35) return null;
     const e12 = emaArr(closes, 12), e26 = emaArr(closes, 26);
@@ -246,5 +261,5 @@
     return { start, end };
   }
 
-  return { HORIZONS, INDICATORS, TFS, signals, computeAll, indicatorCalls, window15, windowDaily, etParts, etToMs, usd, fmt };
+  return { emaArr, rsi, rsiSeries, trendSignal, rsiSignal, HORIZONS, INDICATORS, TFS, signals, computeAll, indicatorCalls, window15, windowDaily, etParts, etToMs, usd, fmt };
 });

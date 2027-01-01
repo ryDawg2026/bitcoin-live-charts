@@ -147,3 +147,9 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:20px 8px 30px}
 .lb-table tr.model td{font-weight:800}
 .best-tag{font-size:10px;background:#f7931a;color:#1a0f00;border-radius:6px;padding:1px 5px;margin-left:4px;font-weight:900}
 @media (min-width:900px){.pred-pair{grid-template-columns:1fr 1.15fr}.pchart-wrap{height:100%;min-height:330px}}
+
+.lead-ind{scroll-margin-top:84px}
+.ind-call{font-size:22px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lead-ind-detail{font-size:14px;color:var(--txt)}
+.lead-ind .note a,.lb-link{color:#8ec5ff;text-decoration:none}
+.lb-link{text-decoration:underline;text-underline-offset:2px}
